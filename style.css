@@ -1,0 +1,63 @@
+
+/* General Page Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff4f2;
+    color: #55434a;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Home Container */
+.home-container {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 60px 40px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 700px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Main Heading */
+h1 {
+    font-size: 42px;
+    color: #c77d91;
+    margin-bottom: 20px;
+}
+
+/* Description */
+.description {
+    font-size: 18px;
+    color: #88747b;
+    margin-bottom: 35px;
+}
+
+/* Start Button */
+#startButton {
+    background-color: #d78da5;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button Hover Effect */
+#startButton:hover {
+    background-color: #b96884;
+    transform: scale(1.05);
+}
