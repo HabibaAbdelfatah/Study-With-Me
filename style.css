@@ -1,4 +1,3 @@
-
 /* General Page Settings */
 * {
     margin: 0;
@@ -60,4 +59,386 @@ h1 {
 #startButton:hover {
     background-color: #b96884;
     transform: scale(1.05);
+}
+
+
+/* ===========================
+   ROOM SELECTION PAGE
+=========================== */
+
+.rooms-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 5%;
+    box-sizing: border-box;
+
+    background-color: #FCEBED;
+    background-image:
+        radial-gradient(#F3D3DB 2px, transparent 2px);
+    background-size: 35px 35px;
+
+    font-family: Arial, sans-serif;
+    color: #856574;
+}
+
+/* HEADER */
+
+.rooms-header {
+    text-align: center;
+    margin-bottom: 45px;
+    position: relative;
+}
+
+.rooms-header h1 {
+    display: inline-block;
+    background-color: #FFF8F2;
+    color: #A56D80;
+
+    padding: 18px 40px;
+    border-radius: 40px;
+    border: 3px solid #F1D0D6;
+
+    font-size: 30px;
+    box-shadow: 0 5px 0 #EBC4CD;
+}
+
+.rooms-header p {
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    position: absolute;
+    left: 0;
+    top: 10px;
+
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: 2px solid #F1D0D6;
+
+    background-color: #FFF8F2;
+    color: #A56D80;
+
+    cursor: pointer;
+}
+
+/* ROOM CONTAINER */
+
+.room-container {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* ROOM CARDS */
+
+.room-card {
+    padding: 17px;
+    text-align: center;
+
+    background-color: #FFF8F2;
+    border: 3px solid #F1D0D6;
+    border-radius: 25px;
+
+    box-shadow: 0 7px 0 #EBC4CD;
+
+    transition: 0.3s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ROOM IMAGES */
+
+.room-card img {
+    width: 100%;
+    height: 250px;
+
+    object-fit: contain;
+    border-radius: 18px;
+
+    margin-bottom: 15px;
+}
+
+/* ROOM TITLES */
+
+.room-card h2 {
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 20px;
+}
+
+/* ROOM DESCRIPTIONS */
+
+.room-card p {
+    color: #967C83;
+    font-size: 14px;
+    min-height: 40px;
+}
+
+/* MILO */
+
+.milo-room h2 {
+    background-color: #DCE4EB;
+    color: #65788D;
+}
+
+/* LILI */
+
+.lili-room h2 {
+    background-color: #F3D5DE;
+    color: #A9697E;
+}
+
+/* IGGY */
+
+.iggy-room h2 {
+    background-color: #E3D8EF;
+    color: #806A99;
+}
+
+/* SELECT BUTTONS */
+
+.select-button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.milo-room .select-button {
+    background-color: #879BAF;
+}
+
+.lili-room .select-button {
+    background-color: #D995AA;
+}
+
+.iggy-room .select-button {
+    background-color: #A58DBD;
+}
+
+/* SELECTED CARD */
+
+.room-card.selected {
+    border-width: 4px;
+    transform: translateY(-5px);
+}
+
+.milo-room.selected {
+    border-color: #879BAF;
+}
+
+.lili-room.selected {
+    border-color: #D995AA;
+}
+
+.iggy-room.selected {
+    border-color: #A58DBD;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-section {
+    text-align: center;
+    margin-top: 45px;
+}
+
+#continueButton {
+    padding: 15px 45px;
+    border: none;
+    border-radius: 35px;
+
+    background-color: #D995AA;
+    color: white;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#continueButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .room-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .room-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* FIXED ROOM PAGE LAYOUT */
+
+/* Stop the general body flex layout from affecting this page */
+body.rooms-page {
+    display: block;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 5%;
+    margin: 0;
+}
+
+/* Header spacing */
+.rooms-header {
+    width: 100%;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.rooms-header h1 {
+    margin-bottom: 0;
+    padding: 16px 35px;
+}
+
+.rooms-header p {
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* Back button position */
+.back-button {
+    left: 0;
+    top: 5px;
+    padding: 11px 20px;
+}
+
+/* Room cards layout */
+.room-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* Individual room card */
+.room-card {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+/* Room images */
+.room-card img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    margin: 0;
+}
+
+/* Room titles */
+.room-card h2 {
+    width: 100%;
+    margin: 0;
+    padding: 12px 8px;
+    line-height: 1.4;
+}
+
+/* Room descriptions */
+.room-card p {
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Select buttons */
+.select-button {
+    margin-top: auto;
+    padding: 12px 25px;
+}
+
+/* Continue section */
+.continue-section {
+    width: 100%;
+    margin: 35px auto 10px;
+    text-align: center;
+}
+
+.continue-section p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+#continueButton {
+    padding: 14px 40px;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .room-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .back-button {
+        position: static;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.rooms-page {
+        padding: 25px 4%;
+    }
+
+    .room-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .rooms-header h1 {
+        font-size: 24px;
+        padding: 14px 18px;
+    }
+
+    .room-card img {
+        height: 240px;
+    }
+}
+
+.signup-link {
+    display: block;
+    width: fit-content;
+    margin: 18px auto 0;
+    padding: 0;
+    background: transparent;
+    color: #bd7d94;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.signup-link:hover {
+    color: #a9697e;
+    text-decoration: underline;
 }
