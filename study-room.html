@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Room</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="room-effects.css">
+</head>
+
+<body class="study-page">
+    <div class="weather" id="weather"></div>
+
+    <header class="study-top">
+        <button class="back-button" onclick="goRooms()">← Rooms</button>
+        <h1 id="roomTitle">Study Room</h1>
+    </header>
+
+    <main class="study-layout">
+
+        <!-- Click the room to expand it -->
+        <section class="stage" id="stage" role="button" tabindex="0" aria-label="Expand study room">
+            <!-- background animations (behind the picture, visible when expanded) -->
+            <div class="room-particles" id="roomParticles"></div>
+            <img id="roomImg" class="room-img" alt="">
+            <div class="glows" id="glows"></div>
+            <!-- Member 2: characters go inside this stage -->
+        </section>
+
+        <section class="timer-card">
+            <div class="ring">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="ring-track" cx="50" cy="50" r="46"/>
+                    <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="46"/>
+                </svg>
+                <div id="timerDisplay">25:00</div>
+            </div>
+            <div class="controls">
+                <button class="ctrl-button" id="startBtn">Start</button>
+                <button class="ctrl-button" id="pauseBtn">Pause</button>
+                <button class="ctrl-button" id="resetBtn">Reset</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="room-effects.js"></script>
+</body>
+
+</html>

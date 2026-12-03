@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Choose Your Study Room</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="rooms-page">
+
+    <!-- HEADER -->
+
+    <header class="rooms-header">
+
+        <button class="back-button" onclick="goHome()">
+            ← Back
+        </button>
+
+        <h1>
+            ✿ Choose Your Study Room ✿
+        </h1>
+
+        <p>
+            Select the space where you feel most comfortable.
+        </p>
+
+    </header>
+
+
+    <!-- ROOM CARDS -->
+
+    <main class="room-container">
+
+        <!-- MILO -->
+
+        <section class="room-card milo-room">
+
+            <img src="milo-room.png"
+                 alt="Milo's Cozy Den">
+
+            <h2>Milo's Cozy Den</h2>
+
+            <p>
+                A comfy space for study, snacks and naps.
+            </p>
+
+            <button class="select-button">
+                Select Room
+            </button>
+
+        </section>
+
+
+        <!-- LILI -->
+
+        <section class="room-card lili-room">
+
+            <img src="lili-room.png"
+                 alt="Lili's Blossom Room">
+
+            <h2>Lili's Blossom Room</h2>
+
+            <p>
+                A dreamy little corner filled with flowers.
+            </p>
+
+            <button class="select-button">
+                Select Room
+            </button>
+
+        </section>
+
+
+        <!-- IGGY -->
+
+        <section class="room-card iggy-room">
+
+            <img src="iggy-room.png"
+                 alt="Iggy's Magic Studio">
+
+            <h2>Iggy's Magic Studio</h2>
+
+            <p>
+                A magical space for curious minds.
+            </p>
+
+            <button class="select-button">
+                Select Room
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- CONTINUE -->
+
+    <footer class="continue-section">
+
+        <p id="selectionMessage">
+            Choose your favorite room!
+        </p>
+
+        <button id="continueButton" disabled>
+            Continue →
+        </button>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
