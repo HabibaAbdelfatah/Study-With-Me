@@ -1,34 +1,47 @@
-// Get the character image in the current room
-const characterImage = document.querySelector(
-    ".room-character"
-);
 
-// Change character image
-function updateCharacter(state) {
-  if (!characterImage) return;
+const characterImage = document.querySelector(".room-character");
 
-  const happyImage = characterImage.dataset.happy;
-  const sadImage = characterImage.dataset.sad;
+// Get the selected room
+function getSelectedRoom() {
+    const params = new URLSearchParams(window.location.search);
+    let room = params.get("room");
 
-  if (state === "running") {
-    characterImage.src = happyImage;
-    characterImage.classList.add("is-running");
-    characterImage.classList.remove("is-paused");
-  } else {
-    characterImage.src = sadImage;
-    characterImage.classList.add("is-paused");
-    characterImage.classList.remove("is-running");
-  }
+    if (!room) {
+        room = localStorage.getItem("selectedRoom");
+    }
+
+    return ["milo", "lili", "iggy"].includes(room) ? room : "lili";
 }
 
-// Listen for timer events
-window.addEventListener("study:state", function(event) {
+const characterRoom = getSelectedRoom();
 
-    const status = event.detail.status;
+// Get the images for the selected character
+const happyImage = characterImage.getAttribute(`data-${characterRoom}-happy`);
+const sadImage = characterImage.getAttribute(`data-${characterRoom}-sad`);
 
-    updateCharacter(status);
+// Change character state
+function updateCharacter(state) {
+    if (!characterImage) return;
 
+    characterImage.classList.remove("is-running", "is-paused");
+
+    if (state === "studying") {
+        characterImage.src = happyImage;
+        characterImage.classList.add("is-running");
+    }
+    else if (state === "paused") {
+        characterImage.src = sadImage;
+        characterImage.classList.add("is-paused");
+    }
+    else {
+        characterImage.src = sadImage;
+    }
+}
+
+// Listen to timer events
+document.addEventListener("studystate", function(event) {
+    updateCharacter(event.detail.state);
 });
 
-// Initial state
-updateCharacter("paused");
+// Initial character state
+updateCharacter("idle");

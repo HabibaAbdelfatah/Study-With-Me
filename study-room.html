@@ -7,6 +7,7 @@
     <title>Study Room</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="room-effects.css">
+    <link rel="stylesheet" href="css/character.css" />
 </head>
 
 <body class="study-page">
@@ -26,6 +27,21 @@
             <img id="roomImg" class="room-img" alt="">
             <div class="glows" id="glows"></div>
             <!-- Member 2: characters go inside this stage -->
+            
+<div class="character-container">
+  <img
+    class="room-character"
+    src="images/characters/milo-sad.png"
+    data-milo-happy="images/characters/milo-happy.png"
+    data-milo-sad="images/characters/milo-sad.png"
+    data-lili-happy="images/characters/lili-happy.png"
+    data-lili-sad="images/characters/lili-sad.png"
+    data-iggy-happy="images/characters/iggy-happy.png"
+    data-iggy-sad="images/characters/iggy-sad.png"
+    alt="Study Room Character"
+  />
+</div>
+
         </section>
 
         <section class="timer-card">
@@ -45,8 +61,11 @@
 
     </main>
 
-    <script src="script.js"></script>
-    <script src="room-effects.js"></script>
+    
+<script src="script.js" defer></script>
+<script src="room-effects.js" defer></script>
+<script src="js/character.js" defer></script>
+
 </body>
 
 </html>

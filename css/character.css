@@ -1,40 +1,65 @@
-/* Character area */
+
+
 .character-container {
+    position: absolute;
+    left: 50%;
+    top: 65%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
-    min-height: 280px;
-    position: relative;
+    width: 220px;
+    height: 260px;
 }
 
-/* Character image */
 .room-character {
     width: 220px;
     height: 260px;
     object-fit: contain;
     object-position: center bottom;
     display: block;
-    transition: opacity 0.3s ease,
-                transform 0.3s ease;
+    transition: opacity 0.3s ease;
 }
+
 
 /* Character hover animation */
 .room-character:hover {
     transform: scale(1.04);
 }
-/* لما التايمر يكون شغال: حركة خفيفة وإضاءة */
+
+/* Happy state */
 .room-character.is-running {
-  animation: charHappyMove 2.2s ease-in-out infinite;
-  filter: drop-shadow(0 0 14px rgba(255, 205, 90, 0.85));
-  opacity: 1;
+    animation: charHappyMove 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 14px rgba(255, 205, 90, 0.85));
+    opacity: 1;
 }
 
-/* لما التايمر يكون واقف (Pause): حركة هادية وبهتان بسيط */
+/* Sad state */
 .room-character.is-paused {
-  animation: charSadMove 3.2s ease-in-out infinite;
-  filter: brightness(0.75) grayscale(25%);
-  opacity: 0.85;
+    animation: charSadMove 3.2s ease-in-out infinite;
+    filter: brightness(0.75) grayscale(25%);
+    opacity: 0.85;
+}
+
+/* Happy animation */
+@keyframes charHappyMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Sad animation */
+@keyframes charSadMove {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(3px) scale(0.97);
+    }
 }
 
 /* Mobile responsive */
@@ -47,22 +72,4 @@
         width: 160px;
         height: 190px;
     }
-
-    @keyframes charHappyMove {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-@keyframes charSadMove {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(3px) scale(0.97);
-  }
-}
 }
