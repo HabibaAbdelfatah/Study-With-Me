@@ -126,6 +126,11 @@ document.addEventListener("keydown", function (e) {
 
     function start() {
         if (timer) return;
+        //if the timer is already finished, reset it to the full time again before starting a new session.
+        if ( remaining <= 0) {
+            remaining = SESSION;
+            draw();
+        }
         timer = setInterval(function () {
             remaining--;
             draw();
