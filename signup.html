@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Study Sanctuary</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body class="signup-page">
+
+    <main class="signup-container">
+
+        <h1>Join Study Sanctuary</h1>
+        <p>Create your account and start your study journey!</p>
+
+        <form id="signupForm">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create a password">
+            </div>
+
+            <div class="password-requirements">
+                <p>Your password must contain:</p>
+                <ul>
+                    <li id="length">At least 8 characters</li>
+                    <li id="uppercase">One uppercase letter</li>
+                    <li id="lowercase">One lowercase letter</li>
+                    <li id="number">One number</li>
+                    <li id="special">One special character</li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm your password">
+            </div>
+
+            <button type="submit" id="signupButton">Create Account</button>
+
+            <p id="formMessage"></p>
+
+        </form>
+
+    </main>
+
+    <script src="signup.js"></script>
+
+</body>
+</html>

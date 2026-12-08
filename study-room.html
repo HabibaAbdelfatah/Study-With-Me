@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Room</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="room-effects.css">
+    <link rel="stylesheet" href="css/character.css" />
+    <link rel="stylesheet" href="account.css">
+</head>
+
+<body class="study-page">
+    <div class="weather" id="weather"></div>
+
+    <header class="study-top">
+        <button class="back-button" onclick="goRooms()">← Rooms</button>
+        <h1 id="roomTitle">Study Room</h1>
+    </header>
+
+    <main class="study-layout">
+
+        <!-- Click the room to expand it -->
+        <section class="stage" id="stage" role="button" tabindex="0" aria-label="Expand study room">
+            <!-- background animations (behind the picture, visible when expanded) -->
+            <div class="room-particles" id="roomParticles"></div>
+            <img id="roomImg" class="room-img" alt="">
+            <div class="glows" id="glows"></div>
+            <!-- Member 2: characters go inside this stage -->
+            
+<div class="character-container">
+  <img
+    class="room-character"
+    src="images/characters/milo-sad.png"
+    data-milo-happy="images/characters/milo-happy.png"
+    data-milo-sad="images/characters/milo-sad.png"
+    data-lili-happy="images/characters/lili-happy.png"
+    data-lili-sad="images/characters/lili-sad.png"
+    data-iggy-happy="images/characters/iggy-happy.png"
+    data-iggy-sad="images/characters/iggy-sad.png"
+    alt="Study Room Character"
+  />
+</div>
+
+        </section>
+
+        <section class="timer-card">
+            <p id="modeLabel" class="mode-label"></p>
+            <div class="ring">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="ring-track" cx="50" cy="50" r="46"/>
+                    <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="46"/>
+                </svg>
+                <div id="timerDisplay">25:00</div>
+            </div>
+            <div class="controls">
+                <button class="ctrl-button" id="startBtn">Start</button>
+                <button class="ctrl-button" id="pauseBtn">Pause</button>
+                <button class="ctrl-button" id="resetBtn">Reset</button>
+            </div>
+        </section>
+
+    </main>
+
+    
+<script src="script.js" defer></script>
+<script src="progress.js"></script>
+<script src="room-effects.js" defer></script>
+<script src="js/character.js" defer></script>
+<script src="account.js"></script>
+
+</body>
+
+</html>

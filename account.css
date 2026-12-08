@@ -1,0 +1,235 @@
+/* account.css - styles for the Account button and panel.
+   All "acct-" class names are ours, so they never clash with style.css. */
+
+.acct-button {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 1000;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 999px;
+    background: #d95375;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.acct-button:hover {
+    filter: brightness(1.08);
+}
+
+.acct-button:focus-visible,
+.acct-close:focus-visible,
+.acct-seg-btn:focus-visible,
+.acct-chip:focus-visible,
+.acct-custom:focus-visible {
+    outline: 3px solid #579b78;
+    outline-offset: 2px;
+}
+
+.acct-panel {
+    position: fixed;
+    top: 60px;
+    right: 14px;
+    z-index: 1000;
+    width: min(320px, calc(100vw - 28px));
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: #fff;
+    color: #3a2f35;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    font-family: inherit;
+    text-align: left;
+}
+
+.acct-panel[hidden] {
+    display: none;
+}
+
+.acct-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.acct-title {
+    margin: 0;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.acct-close {
+    border: none;
+    background: transparent;
+    color: #3a2f35;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.acct-email,
+.acct-note {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: #7a6a72;
+    overflow-wrap: anywhere;
+}
+
+.acct-link {
+    color: #d95375;
+    font-weight: 600;
+}
+
+.acct-section {
+    margin: 16px 0 6px;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #d95375;
+}
+
+.acct-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f1e4ea;
+    font-size: 0.95rem;
+}
+
+.acct-label {
+    color: #7a6a72;
+}
+
+.acct-value {
+    font-weight: 600;
+}
+
+.acct-hint {
+    margin: 12px 0 0;
+    font-size: 0.8rem;
+    color: #9b8b93;
+}
+
+/* ===== Timer mode section (bottom of the panel) ===== */
+
+.acct-settings {
+    margin-top: 18px;
+    padding-top: 4px;
+    border-top: 2px solid #f1e4ea;
+}
+
+/* Timer | Stopwatch switch */
+.acct-seg {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: #f7ecf1;
+}
+
+.acct-seg-btn {
+    flex: 1;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #7a6a72;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.acct-seg-btn.active {
+    background: #d95375;
+    color: #fff;
+}
+
+.acct-small {
+    margin: 12px 0 0;
+    font-size: 0.85rem;
+    color: #7a6a72;
+}
+
+/* 15 / 25 / 45 / 60 buttons */
+.acct-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.acct-chip {
+    padding: 7px 14px;
+    border: 1px solid #ead5df;
+    border-radius: 999px;
+    background: #fff;
+    color: #3a2f35;
+    font: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.acct-chip.active {
+    background: #d95375;
+    border-color: #d95375;
+    color: #fff;
+}
+
+.acct-custom-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.acct-custom-row .acct-small {
+    margin: 0;
+}
+
+.acct-custom {
+    width: 80px;
+    padding: 6px 8px;
+    border: 1px solid #ead5df;
+    border-radius: 10px;
+    font: inherit;
+    color: #3a2f35;
+}
+
+.acct-msg {
+    min-height: 1.2em;
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+    color: #d66b83;
+}
+
+/* ===== small label above the timer on the study room page ===== */
+
+.mode-label {
+    margin: 0 0 10px;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: var(--txt);
+    opacity: 0.85;
+}
+
+body.room-expanded .mode-label {
+    display: none;
+}
+
+/* longer text (1:05:30) needs a smaller font so it stays inside the ring */
+#timerDisplay.long {
+    font-size: clamp(30px, 7vw, 40px);
+}
+
+body.room-expanded #timerDisplay.long {
+    font-size: 16px;
+}
