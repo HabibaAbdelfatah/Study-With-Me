@@ -92,6 +92,15 @@ signupForm.addEventListener("submit", function (event) {
         return;
     }
 
+//all validation passed, save the current user but not the password (unsafe) + redirect user to the rooms page when session finished.
+try {
+        localStorage.setItem("currentUser", JSON.stringify({
+            username: username.value.trim(),
+            email: email.value.trim()
+        }));
+    } catch (e) {
+        console.warn("Could not save the current user:", e);
+    }
     // All validations passed
    formMessage.style.color = "#579b78";
 formMessage.textContent = "Account created successfully! Welcome to Study Sanctuary!";
