@@ -1,3 +1,7 @@
+// progress.js
+// Tracks study time using the "studystate" event that the timer sends.
+// Saves the totals in localStorage, per user ("guest" if there is no account).
+
 (function () {   // keeps our variables private, so no name clashes with script.js
 
     let sessionStart = null;   // the "light bulb": null = not studying right now

@@ -81,6 +81,8 @@ if (timerDisplay) {
     const startBtn = document.getElementById("startBtn");
     const pauseBtn = document.getElementById("pauseBtn");
     const resetBtn = document.getElementById("resetBtn");
+    const ringFill = document.getElementById("ringFill");
+    const modeLabel = document.getElementById("modeLabel");
 
 
 // Expand and collapse the study room
@@ -107,8 +109,30 @@ document.addEventListener("keydown", function (e) {
 });
 
 
-    const SESSION = 25 * 60;
-    let remaining = SESSION;
+    // ----- timer settings: chosen in the Account panel, saved in localStorage -----
+    // mode is "timer" (counts down) or "stopwatch" (counts up), minutes is 1 to 180.
+    // (Same function as in account.js, keep the two identical.)
+    function readSettings() {
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem("studySettings")); } catch (e) {}
+        saved = saved || {};
+
+        let minutes = Math.round(Number(saved.minutes));
+        if (!Number.isFinite(minutes) || minutes < 1) minutes = 25;
+        if (minutes > 180) minutes = 180;
+
+        return {
+            mode: saved.mode === "stopwatch" ? "stopwatch" : "timer",
+            minutes: minutes
+        };
+    }
+
+    const RING = 289.03;       // length of the progress ring (same number as in room-effects.css)
+
+    let mode = "timer";
+    let total = 25 * 60;       // length of one countdown session, in seconds
+    let remaining = total;     // used in timer mode (counts down)
+    let elapsed = 0;           // used in stopwatch mode (counts up)
     let timer = null;
 
     // Tells other scripts (Member 2's characters) what is happening.
@@ -117,26 +141,61 @@ document.addEventListener("keydown", function (e) {
         document.dispatchEvent(new CustomEvent("studystate", { detail: { state: state, room: key } }));
     }
 
+    // 65 -> "01:05", 3725 -> "1:02:05"
+    function format(seconds) {
+        const h = Math.floor(seconds / 3600);
+        const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+        const s = String(seconds % 60).padStart(2, "0");
+        return h > 0 ? h + ":" + m + ":" + s : m + ":" + s;
+    }
+
     function draw() {
-        const m = String(Math.floor(remaining / 60)).padStart(2, "0");
-        const s = String(remaining % 60).padStart(2, "0");
-        display.textContent = m + ":" + s;
-        document.title = m + ":" + s + " Study Sanctuary";
+        const text = format(mode === "timer" ? remaining : elapsed);
+        display.textContent = text;
+        display.classList.toggle("long", text.length > 5);   // smaller font for h:mm:ss
+        document.title = text + " Study Sanctuary";
+
+        // progress ring: timer = how much of the session is done,
+        // stopwatch = fills once every minute
+        const done = mode === "timer" ? 1 - remaining / total : (elapsed % 60) / 60;
+        if (ringFill) {
+            ringFill.style.strokeDashoffset = RING * (1 - done);
+        }
+    }
+
+    // apply the chosen mode and duration, and show it
+    function applySettings(settings) {
+        mode = settings.mode;
+        total = settings.minutes * 60;
+        remaining = total;
+        elapsed = 0;
+
+        if (modeLabel) {
+            modeLabel.textContent = mode === "timer"
+                ? "Timer · " + settings.minutes + " min"
+                : "Stopwatch";
+        }
+        draw();
     }
 
     function start() {
         if (timer) return;
-        //if the timer is already finished, reset it to the full time again before starting a new session.
-        if ( remaining <= 0) {
-            remaining = SESSION;
+        // if the timer is already finished, reset it to the full time before starting a new session.
+        if (mode === "timer" && remaining <= 0) {
+            remaining = total;
             draw();
         }
         timer = setInterval(function () {
-            remaining--;
-            draw();
-            if (remaining <= 0) {
-                stop();
-                setState("finished");
+            if (mode === "timer") {
+                remaining--;
+                draw();
+                if (remaining <= 0) {
+                    stop();
+                    setState("finished");
+                }
+            } else {
+                elapsed++;      // stopwatch never finishes by itself
+                draw();
             }
         }, 1000);
         setState("studying");
@@ -157,8 +216,17 @@ document.addEventListener("keydown", function (e) {
 
     resetBtn.addEventListener("click", function () {
         stop();
-        remaining = SESSION;
+        remaining = total;
+        elapsed = 0;
         draw();
+        setState("idle");
+    });
+
+    // The Account panel changed the mode or the duration: stop and start fresh.
+    // ("idle" also tells progress.js to save any time already studied.)
+    document.addEventListener("studysettings", function () {
+        stop();
+        applySettings(readSettings());
         setState("idle");
     });
 
@@ -170,6 +238,6 @@ document.addEventListener("keydown", function (e) {
         }
     });
 
-    draw();
+    applySettings(readSettings());
     setState("idle");
 }

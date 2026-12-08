@@ -125,16 +125,6 @@ if (roomImg) {
         });
     }
 
-    // ===== progress ring follows the timer text =====
-    const display = document.getElementById("timerDisplay");
-    const ring = document.getElementById("ringFill");
-    const C = 289.03, TOTAL = 25 * 60;
-    function updateRing() {
-        const p = display.textContent.split(":");
-        ring.style.strokeDashoffset = C * ((parseInt(p[0], 10) * 60 + parseInt(p[1], 10)) / TOTAL);
-    }
-    new MutationObserver(updateRing).observe(display, { childList: true, characterData: true, subtree: true });
-    updateRing();
 
     // ===== react to the timer: studying / paused / abandoned / finished =====
     document.body.dataset.state = "idle";
